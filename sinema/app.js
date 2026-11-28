@@ -71,7 +71,6 @@ function renderSemua() {
   if (halaman === "eksklusif") renderEksklusif();
   if (halaman === "aktivitas") renderAktivitas();
 }
-
 function kartu(v, f) {
   const on = f.includes(v.id);
   const gambar = v.thumb ? `<img src="${esc(v.thumb)}" loading="lazy" decoding="async" alt="">` : "";
@@ -183,7 +182,6 @@ function jalankanThumb() {
     });
   }
 }
-
 const videoThumbAktif = new Map();
 
 function hentikanSemua() {
@@ -299,13 +297,18 @@ pPlay.addEventListener("click", e => {
   pv.play().catch(() => { pv.muted = true; pv.play().catch(() => { pPlay.hidden = false; }); });
 });
 pv.addEventListener("play", () => { pPlay.hidden = true; pv.setAttribute("controls", ""); });
-
 pv.addEventListener("pause", () => {
   if (!player.classList.contains("buka") || pv.ended) return;
   pv.removeAttribute("controls");
   pPlay.hidden = false;
 });
 pv.addEventListener("ended", () => { pv.removeAttribute("controls"); pPlay.hidden = false; });
+let waktuSimpan = 0;
+pv.addEventListener("timeupdate", () => {
+  if (!sedang || Date.now() - waktuSimpan < 3000) return;
+  waktuSimpan = Date.now();
+  simpan("sp_buka", { id: sedang.id, t: Math.floor(pv.currentTime), ts: waktuSimpan });
+});
 
 function bukaVideo(id) {
   const v = PETA[id];
@@ -322,8 +325,11 @@ function bukaVideo(id) {
   const r = riwayat().filter(x => x !== id);
   r.unshift(id);
   simpan("sp_riwayat", r.slice(0, 50));
+  simpan("sp_buka", { id, t: 0, ts: Date.now() });
   $("#pfav").classList.toggle("on", favs().includes(v.id));
 }
+
+const bukaVideoTanpaIklan = bukaVideo;
 
 function tutupVideo(dariKembali) {
   if (!player.classList.contains("buka")) return;
@@ -332,6 +338,7 @@ function tutupVideo(dariKembali) {
   pv.load();
   player.classList.remove("buka");
   sedang = null;
+  try { localStorage.removeItem("sp_buka"); } catch (e) {}
   jalankanThumb();
   if (halaman === "aktivitas") renderAktivitas();
   if (dariKembali !== true && history.state && history.state.player) history.back();
@@ -380,7 +387,8 @@ function pindah(n, dariKembali) {
 }
 history.replaceState({ sp: "home" }, "");
 window.addEventListener("popstate", e => {
-  const st = e.state || { sp: "home" };
+  if (!e.state || !e.state.sp) return;
+  const st = e.state;
   if (!st.player) tutupVideo(true);
   if ((st.sp || "home") !== halaman) pindah(st.sp || "home", true);
 });
@@ -388,7 +396,6 @@ $$(".bottom button").forEach(b => b.onclick = () => {
   if (b.dataset.page === "home" && $("#cari").value) { $("#cari").value = ""; resetHal($("#grid-home")); renderHome(); }
   pindah(b.dataset.page);
 });
-
 function renderHome() {
   $("#judul-home").textContent = "Video Terbaru";
   $("#jumlah").textContent = GRATIS.length + " video";
@@ -457,17 +464,31 @@ function renderAkun() {
 
 function simpanPosisi() {
   try { sessionStorage.setItem("sp_posisi", JSON.stringify({ hal: halaman, y: window.scrollY })); } catch (e) {}
+  if (sedang) simpan("sp_buka", { id: sedang.id, t: Math.floor(pv.currentTime), ts: Date.now() });
 }
 window.addEventListener("pagehide", simpanPosisi);
 document.addEventListener("visibilitychange", () => { if (document.hidden) simpanPosisi(); });
+function balikVideo() {
+  const b = baca("sp_buka", null);
+  if (!b || !PETA[b.id] || Date.now() - b.ts > 180000 || player.classList.contains("buka")) return;
+  bukaVideoTanpaIklan(b.id);
+  const t = b.t || 0;
+  if (t > 0) pv.addEventListener("loadedmetadata", () => { try { pv.currentTime = t; } catch (e) {} }, { once: true });
+}
 function balikPosisi() {
   let p = null;
   try { p = JSON.parse(sessionStorage.getItem("sp_posisi") || "null"); } catch (e) {}
-  if (!p) return;
-  if (p.hal && p.hal !== "home") pindah(p.hal);
-  setTimeout(() => window.scrollTo({ top: p.y || 0, behavior: "instant" }), 400);
+  if (p && !player.classList.contains("buka")) {
+    if (p.hal && p.hal !== "home") pindah(p.hal);
+    setTimeout(() => window.scrollTo({ top: p.y || 0, behavior: "instant" }), 400);
+  }
+  balikVideo();
 }
 
 renderHome();
 muatVideo().then(balikPosisi);
-        
+
+
+
+
+                                                                           
