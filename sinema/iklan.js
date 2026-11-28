@@ -201,4 +201,3 @@ const JEDA_OVERLAY_DETIK = 10;
     berhenti();
   });
 })();
-                                                     
