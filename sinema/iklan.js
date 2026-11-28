@@ -13,7 +13,11 @@ const JEDA_OVERLAY_DETIK = 10;
   let overlayJeda = false;
   let detikTonton = 0;
   let waktuTerakhir = 0;
+  let lanjut = false;
+  let lanjutSampai = 0;
+  let dariJeda = false;
   const sudahAwal = {};
+  window.tahanVideo = () => dariJeda && lanjut && performance.now() <= lanjutSampai;
 
   function bukaLink(url) {
     if (url && url.trim()) window.open(url.trim(), "_blank", "noopener");
@@ -37,6 +41,7 @@ const JEDA_OVERLAY_DETIK = 10;
     hitung = false;
     overlayJeda = false;
     detikTonton = 0;
+    lanjut = false;
     pPlay.classList.remove("jeda");
     bukaAsli(id);
     if (!sudahAwal[id]) {
@@ -49,12 +54,15 @@ const JEDA_OVERLAY_DETIK = 10;
   document.addEventListener("click", function (e) {
     const tombol = e.target.closest(".p-play");
     if (!tombol || !sedang) return;
+    dariJeda = overlayJeda;
     mauMain = true;
     hitung = true;
     overlayJeda = false;
     detikTonton = 0;
     waktuTerakhir = pv.currentTime || 0;
     pPlay.classList.remove("jeda");
+    lanjut = true;
+    lanjutSampai = performance.now() + 120000;
     bukaLink(SMARTLINK_PLAY_2);
   }, true);
 
@@ -67,6 +75,7 @@ const JEDA_OVERLAY_DETIK = 10;
     if (!mauMain || document.hidden || overlayJeda) return;
     if (!player.classList.contains("buka") || !pv.getAttribute("src") || pv.ended) {
       mauMain = false;
+      lanjut = false;
       berhenti();
       return;
     }
@@ -80,11 +89,13 @@ const JEDA_OVERLAY_DETIK = 10;
       });
     } else {
       tenang++;
-      if (tenang >= 8) berhenti();
+      if (tenang >= 8) { berhenti(); lanjut = false; }
     }
   }
 
   function mulai() {
+    if (lanjut && performance.now() > lanjutSampai) lanjut = false;
+    if (lanjut) mauMain = true;
     if (!mauMain) return;
     berhenti();
     let n = 0;
@@ -93,6 +104,7 @@ const JEDA_OVERLAY_DETIK = 10;
       n++;
       if (n > 40) {
         berhenti();
+        lanjut = false;
         if (mauMain && pv.paused) {
           pv.removeAttribute("controls");
           pPlay.hidden = false;
@@ -109,9 +121,9 @@ const JEDA_OVERLAY_DETIK = 10;
   }
 
   pv.addEventListener("play", () => { mauMain = true; });
-  pv.addEventListener("ended", () => { mauMain = false; overlayJeda = false; pPlay.classList.remove("jeda"); berhenti(); });
+  pv.addEventListener("ended", () => { mauMain = false; lanjut = false; overlayJeda = false; pPlay.classList.remove("jeda"); berhenti(); });
   pv.addEventListener("pause", () => {
-    if (pv.ended) return;
+    if (pv.ended || (lanjut && performance.now() <= lanjutSampai)) return;
     if (document.hidden || performance.now() - waktuSembunyi < 2000) return;
     mauMain = false;
   });
@@ -144,6 +156,7 @@ const JEDA_OVERLAY_DETIK = 10;
   window.addEventListener("pageshow", mulai);
   document.getElementById("ptutup").addEventListener("click", () => {
     mauMain = false;
+    lanjut = false;
     hitung = false;
     overlayJeda = false;
     pPlay.classList.remove("jeda");
