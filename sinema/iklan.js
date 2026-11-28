@@ -16,6 +16,8 @@ const JEDA_OVERLAY_DETIK = 10;
   let lanjut = false;
   let lanjutSampai = 0;
   let dariJeda = false;
+  let jaga = null;
+  let stabil = 0;
   const sudahAwal = {};
   window.tahanVideo = () => dariJeda && lanjut && performance.now() <= lanjutSampai;
 
@@ -63,12 +65,47 @@ const JEDA_OVERLAY_DETIK = 10;
     pPlay.classList.remove("jeda");
     lanjut = true;
     lanjutSampai = performance.now() + 120000;
+    stabil = 0;
+    mulaiJaga();
     bukaLink(SMARTLINK_PLAY_2);
   }, true);
 
   function berhenti() {
     clearInterval(ulang);
     ulang = null;
+  }
+
+  function mulaiJaga() {
+    clearInterval(jaga);
+    jaga = setInterval(() => {
+      if (!lanjut || performance.now() > lanjutSampai) {
+        lanjut = false;
+        clearInterval(jaga);
+        jaga = null;
+        return;
+      }
+      if (document.hidden) { stabil = 0; return; }
+      if (!player.classList.contains("buka") || !pv.getAttribute("src") || pv.ended) {
+        lanjut = false;
+        clearInterval(jaga);
+        jaga = null;
+        return;
+      }
+      if (pv.paused) {
+        stabil = 0;
+        mauMain = true;
+        pPlay.hidden = true;
+        pv.setAttribute("controls", "");
+        pv.play().catch(() => {
+          pv.muted = true;
+          pv.play().catch(() => { pPlay.hidden = false; lanjut = false; });
+        });
+      } else if (++stabil >= 12) {
+        lanjut = false;
+        clearInterval(jaga);
+        jaga = null;
+      }
+    }, 500);
   }
 
   function cek() {
@@ -121,6 +158,7 @@ const JEDA_OVERLAY_DETIK = 10;
   }
 
   pv.addEventListener("play", () => { mauMain = true; });
+  pv.addEventListener("pointerdown", () => { lanjut = false; });
   pv.addEventListener("ended", () => { mauMain = false; lanjut = false; overlayJeda = false; pPlay.classList.remove("jeda"); berhenti(); });
   pv.addEventListener("pause", () => {
     if (pv.ended || (lanjut && performance.now() <= lanjutSampai)) return;
@@ -160,8 +198,7 @@ const JEDA_OVERLAY_DETIK = 10;
     hitung = false;
     overlayJeda = false;
     pPlay.classList.remove("jeda");
-    berhenti(
-      
-    );
+    berhenti();
   });
 })();
+                                                     
