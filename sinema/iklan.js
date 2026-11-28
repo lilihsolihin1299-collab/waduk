@@ -22,7 +22,7 @@ const JEDA_OVERLAY_DETIK = 10;
   window.tahanVideo = () => dariJeda && lanjut && performance.now() <= lanjutSampai;
 
   function bukaLink(url) {
-    if (url && url.trim()) window.open(url.trim(), "_blank", "noopener");
+    if (url && url.trim()) window.open(url.trim(), "_blank");
   }
 
   function muatPopunder() {
@@ -53,9 +53,8 @@ const JEDA_OVERLAY_DETIK = 10;
     muatPopunder();
   };
 
-  document.addEventListener("click", function (e) {
-    const tombol = e.target.closest(".p-play");
-    if (!tombol || !sedang) return;
+  pPlay.addEventListener("click", function () {
+    if (!sedang) return;
     dariJeda = overlayJeda;
     mauMain = true;
     hitung = true;
@@ -68,7 +67,7 @@ const JEDA_OVERLAY_DETIK = 10;
     stabil = 0;
     mulaiJaga();
     bukaLink(SMARTLINK_PLAY_2);
-  }, true);
+  });
 
   function berhenti() {
     clearInterval(ulang);
