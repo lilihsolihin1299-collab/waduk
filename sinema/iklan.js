@@ -20,19 +20,9 @@ const JEDA_OVERLAY_DETIK = 10;
   let stabil = 0;
   const sudahAwal = {};
   window.tahanVideo = () => dariJeda && lanjut && performance.now() <= lanjutSampai;
-  window.sedangLanjut = () => lanjut && performance.now() <= lanjutSampai;
 
   function bukaLink(url) {
     if (url && url.trim()) window.open(url.trim(), "_blank", "noopener");
-  }
-
-  function paksaMain() {
-    pPlay.hidden = true;
-    pv.setAttribute("controls", "");
-    pv.play().catch(() => {
-      pv.muted = true;
-      pv.play().catch(() => {});
-    });
   }
 
   function muatPopunder() {
@@ -78,7 +68,6 @@ const JEDA_OVERLAY_DETIK = 10;
     stabil = 0;
     mulaiJaga();
     bukaLink(SMARTLINK_PLAY_2);
-    paksaMain();
   }, true);
 
   function berhenti() {
@@ -197,15 +186,8 @@ const JEDA_OVERLAY_DETIK = 10;
   }).observe(pPlay, { attributes: true, attributeFilter: ["hidden"] });
 
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { catatSembunyi(); berhenti(); return; }
-    if (lanjut) {
-      mauMain = true;
-      pv.play().catch(() => {
-        pv.muted = true;
-        pv.play().catch(() => {});
-      });
-    }
-    mulai();
+    if (document.hidden) { catatSembunyi(); berhenti(); }
+    else mulai();
   });
   window.addEventListener("pagehide", catatSembunyi);
   window.addEventListener("focus", mulai);
