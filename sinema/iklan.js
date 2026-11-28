@@ -20,6 +20,11 @@ const JEDA_OVERLAY_DETIK = 10;
   let stabil = 0;
   const sudahAwal = {};
   window.tahanVideo = () => dariJeda && lanjut && performance.now() <= lanjutSampai;
+  const pauseAsli = pv.pause.bind(pv);
+  pv.pause = function () {
+    if (window.tahanVideo()) return;
+    return pauseAsli();
+  };
 
   function bukaLink(url) {
     if (url && url.trim()) window.open(url.trim(), "_blank");
