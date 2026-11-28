@@ -189,7 +189,7 @@ const videoThumbAktif = new Map();
 function hentikanSemua() {
   antrianThumb.length = 0;
   [...videoThumbAktif.values()].forEach(batal => batal());
-  pv.pause();
+  if (!(window.tahanVideo && window.tahanVideo())) pv.pause();
 }
 window.addEventListener("pagehide", hentikanSemua);
 document.addEventListener("visibilitychange", () => {
@@ -470,4 +470,4 @@ function balikPosisi() {
 
 renderHome();
 muatVideo().then(balikPosisi);
-  
+        
