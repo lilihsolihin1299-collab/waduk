@@ -116,3 +116,9 @@ svg{display:block}
 .nomor button.on{background:var(--grad);color:var(--gelap);border-color:transparent;box-shadow:0 0 14px rgba(245,197,66,.35)}
 .nomor button:disabled{opacity:.35}
 .nomor span{min-width:20px;height:38px;display:grid;place-items:center;color:var(--redup)}
+
+.p-play.jeda .p-play-btn,.p-play.jeda .p-play-teks{display:none}
+.p-play.jeda:before{content:"";position:absolute;inset:0;pointer-events:none;background:#000;opacity:.3;animation:redup 2.6s ease-out}
+@keyframes redup{0%{opacity:0}100%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.p-play.jeda:before{animation:none;o
+  pacity:.5}}
