@@ -1,7 +1,7 @@
 const SMARTLINK_HALAMAN_AWAL = "https://uplcm.com/4/12287946";
 const POPUNDER_PLAY_1 = "12287947";
 const SMARTLINK_PLAY_2 = "https://uplcm.com/4/12287946";
-const JEDA_OVERLAY_DETIK = 200;
+const JEDA_OVERLAY_DETIK = 10;
 
 (function () {
   let popunderDimuat = false;
@@ -37,6 +37,7 @@ const JEDA_OVERLAY_DETIK = 200;
     hitung = false;
     overlayJeda = false;
     detikTonton = 0;
+    pPlay.classList.remove("jeda");
     bukaAsli(id);
     if (!sudahAwal[id]) {
       sudahAwal[id] = true;
@@ -53,6 +54,7 @@ const JEDA_OVERLAY_DETIK = 200;
     overlayJeda = false;
     detikTonton = 0;
     waktuTerakhir = pv.currentTime || 0;
+    pPlay.classList.remove("jeda");
     bukaLink(SMARTLINK_PLAY_2);
   }, true);
 
@@ -107,7 +109,7 @@ const JEDA_OVERLAY_DETIK = 200;
   }
 
   pv.addEventListener("play", () => { mauMain = true; });
-  pv.addEventListener("ended", () => { mauMain = false; berhenti(); });
+  pv.addEventListener("ended", () => { mauMain = false; overlayJeda = false; pPlay.classList.remove("jeda"); berhenti(); });
   pv.addEventListener("pause", () => {
     if (pv.ended) return;
     if (document.hidden || performance.now() - waktuSembunyi < 2000) return;
@@ -124,6 +126,7 @@ const JEDA_OVERLAY_DETIK = 200;
     if (detikTonton >= JEDA_OVERLAY_DETIK) {
       detikTonton = 0;
       overlayJeda = true;
+      pPlay.classList.add("jeda");
       pPlay.hidden = false;
     }
   });
@@ -143,6 +146,7 @@ const JEDA_OVERLAY_DETIK = 200;
     mauMain = false;
     hitung = false;
     overlayJeda = false;
+    pPlay.classList.remove("jeda");
     berhenti(
       
     );
