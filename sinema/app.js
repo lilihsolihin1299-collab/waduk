@@ -302,12 +302,8 @@ pv.addEventListener("play", () => { pPlay.hidden = true; pv.setAttribute("contro
 
 pv.addEventListener("pause", () => {
   if (!player.classList.contains("buka") || pv.ended) return;
-  setTimeout(() => {
-    if (!pv.paused || document.hidden) return;
-    if (window.sedangLanjut && window.sedangLanjut()) return;
-    pv.removeAttribute("controls");
-    pPlay.hidden = false;
-  }, 400);
+  pv.removeAttribute("controls");
+  pPlay.hidden = false;
 });
 pv.addEventListener("ended", () => { pv.removeAttribute("controls"); pPlay.hidden = false; });
 
@@ -474,3 +470,4 @@ function balikPosisi() {
 
 renderHome();
 muatVideo().then(balikPosisi);
+        
