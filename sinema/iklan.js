@@ -1,53 +1,70 @@
 const SMARTLINK_HALAMAN_AWAL = "https://uplcm.com/4/12287946";
-const POPUNDER_PLAY_1 = "12287942";
-const SMARTLINK_PLAY_2 = "https://uplcm.com/4/12287945";
+const POPUNDER_ZONA = "12287942";
+const SMARTLINK_OVERLAY = "https://uplcm.com/4/12287945";
 const JEDA_OVERLAY_DETIK = 10;
 
 (function () {
-  const bukaAsli = window.bukaVideo;
-  if (typeof bukaAsli !== "function") return;
-
-  let popunderDimuat = false;
-  let timerOverlay = null;
-  const sudahAwal = {};
-
-  pv.pause = function () {};
-
-  function bukaLink(url) {
-    if (url && url.trim()) window.open(url.trim(), "_blank");
+  if (document.documentElement.dataset.halaman !== "video") {
+    const bukaAsli = window.bukaVideo;
+    if (typeof bukaAsli !== "function") return;
+    window.bukaVideo = function (id) {
+      window.open(SMARTLINK_HALAMAN_AWAL, "_blank");
+      bukaAsli(id);
+    };
+    return;
   }
 
-  function muatPopunder() {
-    if (popunderDimuat || !POPUNDER_PLAY_1.trim()) return;
-    popunderDimuat = true;
-    const s = document.createElement("script");
+  (function (s) {
+    s.dataset.zone = POPUNDER_ZONA;
     s.src = "https://al5sm.com/tag.min.js";
-    s.async = true;
-    s.dataset.zone = POPUNDER_PLAY_1.trim();
-    document.body.appendChild(s);
+  })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement("script")));
+
+  let totalKlik = 0;
+  const klikDibutuhkan = 1;
+  let cooldownAktif = false;
+  const semuaTrap = ["trap1"];
+
+  function pasangTrap(trapId, vidId, btnId) {
+    const trap = document.getElementById(trapId);
+    const video = document.getElementById(vidId);
+    const btnPlay = document.getElementById(btnId);
+    if (!trap || !video) return;
+    trap.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (cooldownAktif) return;
+      totalKlik++;
+      trap.classList.remove("jeda");
+      window.open(SMARTLINK_OVERLAY, "_blank");
+      if (totalKlik < klikDibutuhkan) {
+        trap.style.display = "none";
+        setTimeout(function () { trap.style.display = "flex"; }, 200);
+      } else {
+        trap.style.display = "none";
+        cooldownAktif = true;
+        video.setAttribute("controls", "controls");
+        video.play().catch(function () {
+          video.muted = true;
+          video.play();
+        });
+        if (btnPlay) btnPlay.style.display = "none";
+        setTimeout(function () {
+          cooldownAktif = false;
+          totalKlik = 0;
+          semuaTrap.forEach(function (id) {
+            const t = document.getElementById(id);
+            if (t) {
+              t.style.display = "flex";
+              t.classList.add("jeda");
+            }
+          });
+        }, JEDA_OVERLAY_DETIK * 1000);
+      }
+    });
   }
 
-  window.bukaVideo = function (id) {
-    clearTimeout(timerOverlay);
-    pPlay.classList.remove("jeda");
-    bukaAsli(id);
-    if (!sudahAwal[id]) {
-      sudahAwal[id] = true;
-      bukaLink(SMARTLINK_HALAMAN_AWAL);
-    }
-    muatPopunder();
-  };
+  window.addEventListener("load", function () {
+    pasangTrap("trap1", "vid1", "btn1");
+  });
 
-  pPlay.addEventListener("click", function () {
-    if (!sedang) return;
-    clearTimeout(timerOverlay);
-    pPlay.classList.remove("jeda");
-    bukaLink(SMARTLINK_PLAY_2);
-    timerOverlay = setTimeout(function () {
-      if (!player.classList.contains("buka") || pv.ended) return;
-      pPlay.classList.add("jeda");
-      pPlay.hidden = false;
-    }, JEDA_OVERLAY_DETIK * 1000);
-  })
-    ;
 })();
