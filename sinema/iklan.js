@@ -1,6 +1,6 @@
 const SMARTLINK_HALAMAN_AWAL = "https://uplcm.com/4/12287946";
-const POPUNDER_ZONA = "12287942";
-const SMARTLINK_OVERLAY = "https://uplcm.com/4/12287945";
+const POPUNDER_ZONA = "12287947";
+const SMARTLINK_OVERLAY = "https://uplcm.com/4/12287946";
 const JEDA_OVERLAY_DETIK = 10;
 
 (function () {
