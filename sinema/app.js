@@ -1,4 +1,4 @@
-const API = "https://sparkling-star-46f7.yuliantiyunita1599.workers.dev";
+const API = "https://hidden-lab-7352.rayyanurfitri1299.workers.dev";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
