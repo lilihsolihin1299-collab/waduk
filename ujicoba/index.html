@@ -271,9 +271,10 @@ var last=parseInt(localStorage.getItem("pu_last")||"0",10);
 document.addEventListener("click",function(){
 var n=Date.now();
 if(n-last<gap)return;
+var w=window.open(u,"_blank");
+if(!w)return;
 last=n;
 try{localStorage.setItem("pu_last",n)}catch(e){}
-window.open(u,"_blank");
 window.focus();
 });
 })();
