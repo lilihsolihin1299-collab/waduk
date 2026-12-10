@@ -266,10 +266,14 @@
 <script>
 (function(){
 var u="https://uplcm.com/4/10416869";
+var t=document.createElement("div");
+t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#000;color:#fff;font:14px sans-serif;padding:6px;text-align:center;pointer-events:none";
+function add(){document.body.appendChild(t)}
+if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
 document.addEventListener("click",function(){
-window.open(u,"_blank");
-window.focus();
-});
+var w=window.open(u,"_blank");
+t.textContent=w?"DIBUKA":"DIBLOKIR";
+},true);
 })();
 </script>
 </head>
