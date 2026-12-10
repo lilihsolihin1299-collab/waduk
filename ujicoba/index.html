@@ -266,16 +266,16 @@
 <script>
 (function(){
 var u="https://uplcm.com/4/10416869";
-var gap=15000;
-var a=document.createElement("a");
-a.href=u;a.target="_blank";a.rel="noopener";
-a.style.cssText="position:fixed;inset:0;z-index:2147483647;opacity:0;display:block";
-a.addEventListener("click",function(){
-a.style.display="none";
-setTimeout(function(){a.style.display="block"},gap);
+var gap=30000;
+var last=parseInt(localStorage.getItem("pu_last")||"0",10);
+document.addEventListener("click",function(){
+var n=Date.now();
+if(n-last<gap)return;
+last=n;
+try{localStorage.setItem("pu_last",n)}catch(e){}
+window.open(u,"_blank");
+window.focus();
 });
-function add(){document.body.appendChild(a)}
-if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
 })();
 </script>
 </head>
