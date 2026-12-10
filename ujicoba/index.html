@@ -266,16 +266,22 @@
 <script>
 (function(){
 var u="https://uplcm.com/4/10416869";
-var t=document.createElement("div");
-t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#000;color:#fff;font:14px sans-serif;padding:6px;text-align:center;pointer-events:none";
-function add(){document.body.appendChild(t)}
+var gap=10000;
+var a=document.createElement("a");
+a.href=u;a.target="_blank";a.rel="noopener";
+a.style.cssText="position:fixed;inset:0;z-index:2147483647;opacity:0;display:block";
+a.addEventListener("click",function(){
+a.style.display="none";
+setTimeout(function(){a.style.display="block"},gap);
+});
+function add(){document.body.appendChild(a)}
 if(document.body)add();else document.addEventListener("DOMContentLoaded",add);
-document.addEventListener("click",function(){
-var w=window.open(u,"_blank");
-t.textContent=w?"DIBUKA":"DIBLOKIR";
-},true);
 })();
 </script>
+
+Kode ini udh benar tinggal 1 lagi yang beda dari monteg 
+
+Pas setingan mau mati di 15 detik ketuk layar keluar popunder ketuk lagi smarlink
 </head>
 <body>
 
