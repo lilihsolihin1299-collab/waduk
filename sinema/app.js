@@ -1,4 +1,4 @@
-const API = "https://cdnt.vjjdeyyorliped.my.id";
+const API = "https://sinema.pusatvideoviral.biz.id";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
