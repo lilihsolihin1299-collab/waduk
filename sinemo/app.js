@@ -1,4 +1,4 @@
-const API = "https://lumio.vjjdeyyjinerila.xyz";
+const API = "https://lumio.pusatvideoviral.biz.id";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
