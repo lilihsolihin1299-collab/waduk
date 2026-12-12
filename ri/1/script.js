@@ -1,15 +1,15 @@
 const LINK_TELEGRAM='https://t.me/LumioStream';
-const SITUS_APLIKASI='https://vjjdeyyerlies.my.id/rz';
+const SITUS_APLIKASI='https://vjjdeyyerlies.my.id/ris/8';
 const LINK_SMARTLINK='https://uplcm.com/4/12287933';
 const DATA_SALURAN=[
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXUySgDa4AAdhbB.jpg', situs:'https://vjjdeyyerlies.my.id/rz/1'}, 
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXVssnjb0AA6IMr.jpg', situs:'https://vjjdeyyerlies.my.id/rz/2'},   
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXXD_KhasAAhMiz.jpg', situs:'https://vjjdeyyerlies.my.id/rz/3'},   
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXYQqWCbsAIjPMd.jpg', situs:'https://vjjdeyyerlies.my.id/rz/4'},  
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXZSeaibkAAxoVp.jpg', situs:'https://vjjdeyyerlies.my.id/rz/5'},   
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0002.jpg', situs:'https://vjjdeyyerlies.my.id/rz/6'},   
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0003.jpg', situs:'https://vjjdeyyerlies.my.id/rz/7'},  
-  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0004.jpg', situs:'https://vjjdeyyerlies.my.id/rz/8'}, 
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXUySgDa4AAdhbB.jpg', situs:'https://vjjdeyyerlies.my.id/ris'}, 
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXVssnjb0AA6IMr.jpg', situs:'https://vjjdeyyerlies.my.id/ris/1'},   
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXXD_KhasAAhMiz.jpg', situs:'https://vjjdeyyerlies.my.id/ris/2'},   
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXYQqWCbsAIjPMd.jpg', situs:'https://vjjdeyyerlies.my.id/ris/3'},  
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/HXZSeaibkAAxoVp.jpg', situs:'https://vjjdeyyerlies.my.id/ris/4'},   
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0002.jpg', situs:'https://vjjdeyyerlies.my.id/ris/5'},   
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0003.jpg', situs:'https://vjjdeyyerlies.my.id/ris/6'},  
+  {foto:'https://upload.vjjdeyyrasnirel.my.id/IMG-20261130-WA0004.jpg', situs:'https://vjjdeyyerlies.my.id/ris/7'}, 
 ];
 
 if(document.getElementById('channels')){
